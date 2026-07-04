@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-[#0a0a0f] text-white m-0 p-0 overflow-hidden;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  .slider-track {
+    @apply appearance-none w-full h-1 rounded-full outline-none cursor-pointer;
+    background: linear-gradient(to right, #6366f1, #a855f7);
+  }
+  .slider-track::-webkit-slider-thumb {
+    @apply appearance-none w-3 h-3 rounded-full cursor-pointer;
+    background: #e2e8f0;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.8);
+  }
+  .slider-track::-moz-range-thumb {
+    @apply w-3 h-3 rounded-full cursor-pointer border-0;
+    background: #e2e8f0;
+    box-shadow: 0 0 6px rgba(99, 102, 241, 0.8);
+  }
+
+  .panel-bg {
+    background: rgba(15, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+  }
+
+  .mode-btn {
+    @apply px-3 py-1.5 text-xs rounded-md transition-all duration-200 font-mono;
+  }
+  .mode-btn-active {
+    @apply bg-indigo-600 text-white shadow-lg;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.5);
+  }
+  .mode-btn-inactive {
+    @apply bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80;
+  }
+}
