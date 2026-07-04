@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import ModeSelector from './components/ModeSelector'
 import ControlPanel from './components/ControlPanel'
+import Loader from './components/Loader'
 import FlowFieldCanvas from './canvases/FlowFieldCanvas'
 import ParticlesCanvas from './canvases/ParticlesCanvas'
 import FractalCanvas from './canvases/FractalCanvas'
@@ -38,6 +39,7 @@ const TIPS = {
 }
 
 export default function App() {
+  const [loading, setLoading] = useState(true)
   const [mode, setMode] = useState('flow')
   const [params, setParams] = useState({ ...DEFAULTS.flow })
   const [clearSignal, setClearSignal] = useState(0)
@@ -69,6 +71,8 @@ export default function App() {
 
   return (
     <div className="flex flex-col w-screen h-screen overflow-hidden bg-[#0a0a0f]">
+      {loading && <Loader onFinish={() => setLoading(false)} />}
+
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 shrink-0">
         <div className="flex flex-col">
