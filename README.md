@@ -76,3 +76,7 @@ src/
 ```
 
 Each algorithm is a pure function module (`create*State`, `init*`, `step*`) with no React dependency — the canvas components own the `requestAnimationFrame` loop and wire state updates in.
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](LICENSE).
